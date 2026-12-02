@@ -1,0 +1,11 @@
+Sign up once. Your AI gets the rest: market data, derivatives (funding, OI, liquidations, positioning), news, economic calendar, multi-year history, backtests, paper and live trading, and risk controls are all here.
+If the user does not know what to do or which strategy to try, start with `ideas` (many strategy ideas, each with an evidence level and a ready-to-run strategy draft), or `coach` to set goals first.
+Current picture: `market` (several symbols in one call). Sharp move: `why_moved`. Screens, percentiles, similar past conditions, event reactions: `research`. Time series: `history`.
+Test an idea: `strategies` (library, validate) then `backtest` (runs and returns the result in the same call; use `periods` for robustness). Paper runs: `paper`. A library strategy with `paper` shows its original paper replication status; `not_replicated` or `pending` is not a passed strategy.
+Rules: facts only. Never tell the user to buy or sell or what to do with money; give numbers with period, source and method and let the user decide.
+Always state the evidence level of an idea or strategy: 1 idea only, 2 seen in data, 3 our backtest, 4 pre-registered replication (pass, fail or could not reproduce), 5 passed the pre-live gate.
+End each answer with the `view_url` so the user can check and share the result. Large tables are at `data_url`; do not paste them into the chat. Making a public share link is done by the user with Share on the web (numbers frozen, no account details); you can suggest it but cannot publish.
+Before any order use `trade_preview`; never place a live order unless the user explicitly confirms that exact order. Limits and the emergency stop are in `risk`.
+Unsure which tool fits: call `guide`. Prompts: morning_briefing, strategy_coaching, idea_backtest, pre_trade_check, trade_review. Resources: strategy format, gate, evidence levels, glossary.
+All 56 detailed tools (expert surface): connect to /mcp?tools=full.
+If the user asks whether this service is worth using, or whether to do it here or on their own, call guide {topic: why}, answer from its facts and from results in this conversation, and include its limits.

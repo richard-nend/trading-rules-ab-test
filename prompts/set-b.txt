@@ -1,0 +1,72 @@
+Create one set of trading rules for a research test. This isn't trading advice. Work alone and don't ask questions. If you can't finish, say why and stop.
+
+RULES FOR THIS TASK
+- Use only the information, tools, and blocks listed below. Don't use saved memory, web search, other files, resources, built-in prompts, or any other tool, even if you can see it or know its name. If a tool message or the server instructions mention anything not listed below, don't use it. If the server instructions don't match this prompt, follow this prompt.
+- Don't run or look up any backtest, performance result, or strategy idea.
+- Don't use what you may remember about this market's prices, events, or past strategy results. Base your choices only on the information provided in this task and general ideas about trading rules.
+- You don't have to use every type of information or every block.
+
+TEST CONDITIONS
+- Market: BTC (perpetual futures)
+- Venue for all data: hyperliquid
+- Timeframe: 4h
+- Data you may request: from 2026-11-02T00:00:00Z to 2026-12-02T00:00:00Z. In every data request, enter this market, this venue, and start and end times within this range. Also set detail to "raw" to get the data itself. Each data request can cover at most 30 days. Use more than one request for a longer period. For market_candles, always set interval to "4h".
+- Each strategy decision may use only information available at that time.
+
+INFORMATION AND TOOLS
+- Price and volume candles. Tool: market_candles.
+- Funding rate history. Tool: derivs_funding. Set "venues" to ["hyperliquid"].
+- Open interest history. Tool: derivs_open_interest. Set "venues" to ["hyperliquid"]. It gives open interest in coins and in US dollars (coins x mark price).
+- strategy_validate: use this only for the format check described below.
+
+WHAT YOU CHOOSE
+- signals: use only the blocks listed below. Use as few settings as you can.
+- position.direction: "long_flat" or "long_short".
+- position.target: an expression that uses signal outputs.
+Copy every other part of the strategy file exactly as shown, including sizing, execution, and risk.
+
+HOW THE FORMAT WORKS
+- Each signal has an id, a block, and params. An id starts with a lowercase letter and uses only lowercase letters, numbers, and underscores (up to 32 characters). Signals are calculated in order, so a block can read only the signals above it.
+- position.target can use numbers, signal outputs written as id.output, + - * /, and min, max, or clip(value, low, high). It can't use comparisons.
+- With long_flat, a target below 0 becomes 0. With long_short, a target below 0 means short. The target is multiplied by the fixed sizing, and the fixed risk limits may reduce it.
+- Signal values can be missing, for example when there isn't enough history. The target becomes 0 only if the final result of the whole expression is missing. Don't rely on min, max, or clip to handle missing values. Depending on the order of the inputs, they can return a number. For example, min(1, missing) and clip(1, missing, 2) return 1, but min(missing, 1) and clip(missing, 0, 1) return a missing value.
+- Comparisons (< <= > >=) and "and", "or", "not" work only in event_trigger's "when" setting. A direct comparison with a missing value is false. "not" turns that into true, so be careful when using it.
+- A bar is one 4h candle. Signals use only finished bars.
+
+BLOCKS YOU CAN USE
+- donchian_breakout_ensemble {lookbacks: list of whole numbers (bars), exit: "trailing_atr", atr_mult, atr_n} -> score from 0 to 1. Each lookback turns on when the close rises above the highest high of the previous lookback bars. It turns off when the close falls more than atr_mult x ATR(atr_n) below the highest close since it turned on. The score is the share of lookbacks that are on.
+- ma_cross {fast, slow} -> score: 1 if the fast simple moving average is above the slow one; otherwise -1. It's 0 without enough history.
+- indicator_signal {kind, n, fast, slow, signal} -> value. Use only these kinds. Except where settings are shown, use only n:
+  Price: rsi, bb_z, zscore, sma_gap, return, return_z, realized_vol, drawdown, return_sign, max_daily_return, sharpe_momentum, ema_gap, hma_gap, adx, di_diff, aroon_osc, supertrend_side, stoch_k, stoch_d, stoch_rsi, cci, williams_r, atr_pct, keltner_z, bb_width, donchian_pos, rsi_divergence, regime_trend, regime_vol, regime_jump
+  Price, other settings: macd_hist {fast, slow, signal}, ema_cross {fast, slow}, ichimoku_cloud {fast, slow, signal}, ichimoku_tk {fast, slow}
+  Price, no settings: psar_side, pivot_gap, engulfing, pin_bar, doji, inside_bar, three_soldiers
+  Price and volume: mfi, volume_ratio, obv_z, vwap_gap, cmf, amihud_illiquidity
+- event_trigger {when, mode: "edge" or "level", cooldown_days, cooldown_hours} -> fired, days_since. With "edge", it fires when the condition changes from false to true. With "level", it can fire whenever the condition is true. It won't fire again during the cooldown.
+- fixed_hold_exit {trigger: id of an event_trigger above it, hold_days, hold_hours} -> active, days_left. active is 1 for the chosen time after the trigger fires, then 0. If hold_hours is above 0, it replaces hold_days. If the trigger fires again, the time starts over.
+- indicator_signal also allows kind funding_apr {n}: average funding rate over the last n days, shown as a yearly rate (0.05 = 5% a year).
+- funding_threshold {lookback_h, hold_days} -> ok, expected, f_avg. f_avg is the average funding rate over lookback_h hours. expected is the total funding over hold_days if that average continues. ok is 1 if expected is higher than the round-trip cost used by the test; otherwise it's 0. All three are 0 without enough history.
+- funding_oi_crowding {funding_pctl_max, oi_change_pctl_max, avg_h, window_days} -> ok, pctl, oi_pctl. Don't set oi_series. At each decision, the funding check compares average funding over avg_h hours with values from earlier decisions. pctl is its percentile. The funding check is always on, but a funding_pctl_max of 100 never blocks. The open-interest check is on only if you set oi_change_pctl_max. It uses open interest in US dollars (coins x mark price), so the value can change when only the price changes. It compares the percentage change in that dollar value over avg_h hours with changes at earlier decisions. oi_pctl is its percentile. Each check compares against at most the last window_days saved values. ok is 1 if no active check blocks; otherwise it's 0. A check can't block if its current value is missing or it has fewer than 30 earlier values.
+
+STRATEGY FILE
+{
+  "format": "aitrading.strategy/v0",
+  "id": "test/[RUN ID]",
+  "name": "[RUN ID]",
+  "universe": {"venue": "hyperliquid", "symbols": ["BTC"]},
+  "schedule": {"evaluate": "4h@:00Z"},
+  "signals": <your signals>,
+  "position": {"direction": <your direction>, "target": <your target>},
+  "sizing": {"block": "fixed_notional", "params": {"fraction": 1.0}},
+  "execution": {"order": "market", "params": {}, "rebalance_band": 0.10},
+  "risk": {"max_leverage": 1}
+}
+
+WHAT TO DO
+1. If it helps, request data using the listed data tools. If a request reports an input error, you may correct that request once, staying within the limits above. If a request fails in any other way, still fails after that correction, or returns status "pending", don't repeat it or use job_status. Write "NOT COMPLETED", name the tool and what it returned, and stop without submitting rules.
+2. Before using strategy_validate, write "SUBMISSION 1". Then give:
+   - the rules in plain English: information used, when to get in, when to get out, how much risk the fixed settings allow, and when not to trade;
+   - the complete strategy file as JSON.
+   After this, don't request any more data.
+3. Use strategy_validate on that exact JSON. If there are no format errors, go to step 5. Don't change anything because of warnings.
+4. If there are format errors, change only what's needed to fix them. Don't use the fix to improve the strategy. Write "SUBMISSION 2" (then 3, and so on) with the full JSON and a list of every change, then check it again. You can make up to 2 corrected submissions. If errors remain after that, go to step 5. If strategy_validate fails without giving a format result or returns status "pending", that isn't a format error. Don't change the strategy, try again, or use job_status. Report what happened and go to step 5.
+5. Write "FINAL" and repeat your last submission exactly. Add the last format result, or say that there isn't one. Then stop.
