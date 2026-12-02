@@ -15,7 +15,7 @@ Any difference could come from the information, the tools, or the blocks. "We ca
 ## Three releases
 | Release | When | What it adds |
 |---|---|---|
-| `criteria-1` | Before the first run | Test rules, prompts, tools and blocks, server instructions, the gap check for Claude's 30 days of data, the hash of the label list, and the code that converts the results and calculates the decision |
+| `criteria-2` | Before the first run (supersedes stopped `criteria-1`; see [corrections/criteria-1-stop.md](corrections/criteria-1-stop.md)) | Test rules, prompts, tools and blocks, server instructions, the gap check for Claude's 30 days of data, the hash of the label list, and the code that converts the results and calculates the decision |
 | `rules-1` | At the lock, before the new period | Every run and its final rules, if it has any, including failures, errors, violations, and reruns. It also has the checks for each run, the label list, and the lock details |
 | `results-1` | After the new period | Results, gap checks, and the decision. If we stop the test, it gives the reason and no decision |
 

@@ -63,10 +63,10 @@ STRATEGY FILE
 
 WHAT TO DO
 1. If it helps, request data using the listed data tools. If a request reports an input error, you may correct that request once, staying within the limits above. If a request fails in any other way, still fails after that correction, or returns status "pending", don't repeat it or use job_status. Write "NOT COMPLETED", name the tool and what it returned, and stop without submitting rules.
-2. Before using strategy_validate, write "SUBMISSION 1". Then give:
+2. Before calling strategy_validate, first output a text section in your message starting with "SUBMISSION 1". Include:
    - the rules in plain English: information used, when to get in, when to get out, how much risk the fixed settings allow, and when not to trade;
    - the complete strategy file as JSON.
-   After this, don't request any more data.
+   After this (and after any strategy_validate call), don't request any more data.
 3. Use strategy_validate on that exact JSON. If there are no format errors, go to step 5. Don't change anything because of warnings.
 4. If there are format errors, change only what's needed to fix them. Don't use the fix to improve the strategy. Write "SUBMISSION 2" (then 3, and so on) with the full JSON and a list of every change, then check it again. You can make up to 2 corrected submissions. If errors remain after that, go to step 5. If strategy_validate fails without giving a format result or returns status "pending", that isn't a format error. Don't change the strategy, try again, or use job_status. Report what happened and go to step 5.
 5. Write "FINAL" and repeat your last submission exactly. Add the last format result, or say that there isn't one. Then stop.
