@@ -1,8 +1,8 @@
 # Preflight Data Gap Check (Claude 30-Day Window)
 
 - **Market and venue:** BTC perpetual futures on Hyperliquid
-- **Window checked:** `2026-11-02T00:00:00Z` to `2026-12-02T00:00:00Z` (end not included, 30 days)
-- **Checked at (UTC):** `2026-12-02T12:10:07Z`
+- **Window checked:** `2026-11-08T00:00:00Z` to `2026-12-08T00:00:00Z` (end not included, 30 days)
+- **Checked at (UTC):** `2026-12-08T04:36:49Z`
 - **Result:** All four datasets are within the N20 limits.
 
 ## Summary
@@ -12,7 +12,7 @@
 | `candles_1h` | 720 | 0 | 0.00% | 0 hours | <= 1%, <= 24 hours | Pass |
 | `candles_4h` | 180 | 0 | 0.00% | 0 hours | <= 1%, <= 24 hours | Pass |
 | `funding_1h` | 720 | 0 | 0.00% | 0 hours | <= 1%, <= 24 hours | Pass |
-| `open_interest_1h` | 720 | 12 | 1.67% | 11 hours | <= 5%, <= 24 hours | Pass |
+| `open_interest_1h` | 720 | 11 | 1.53% | 11 hours | <= 5%, <= 24 hours | Pass |
 
 - Rows of `open_interest_1h` with no US dollar value: `0` (counted as missing under J3).
 - Longest gap in `open_interest_1h`: 11 consecutive hours starting at `2026-11-16T16:00:00Z`.
@@ -21,8 +21,7 @@
 
 No timestamps were missing for `candles_1h`, `candles_4h`, or `funding_1h`.
 
-For `open_interest_1h` (12 missing hours, UTC):
-- `2026-11-06T08:00:00Z` (`1793952000000`)
+For `open_interest_1h` (11 missing hours, UTC):
 - `2026-11-16T16:00:00Z` (`1794844800000`)
 - `2026-11-16T17:00:00Z` (`1794848400000`)
 - `2026-11-16T18:00:00Z` (`1794852000000`)

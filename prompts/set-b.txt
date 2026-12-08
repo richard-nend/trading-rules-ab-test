@@ -10,7 +10,7 @@ TEST CONDITIONS
 - Market: BTC (perpetual futures)
 - Venue for all data: hyperliquid
 - Timeframe: 4h
-- Data you may request: from 2026-11-02T00:00:00Z to 2026-12-02T00:00:00Z. In every data request, enter this market, this venue, and start and end times within this range. Also set detail to "raw" to get the data itself. Each data request can cover at most 30 days. Use more than one request for a longer period. For market_candles, always set interval to "4h".
+- Data you may request: from 2026-11-08T00:00:00Z to 2026-12-08T00:00:00Z. In every data request, enter this market, this venue, and start and end times within this range. Also set detail to "raw" to get the data itself. Each data request can cover at most 30 days. Use more than one request for a longer period. For market_candles, always set interval to "4h".
 - Each strategy decision may use only information available at that time.
 
 INFORMATION AND TOOLS

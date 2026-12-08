@@ -84,6 +84,8 @@ We had planned to use 120 days before the split and give Claude 90 days of data.
 
 On December 2, 2026 (UTC), after publishing `criteria-1` and running the first 4 runs (one A-B-B-A cycle), we saw that in 2 of the 4 runs (1 Set A, 1 Set B), Claude Code invoked `strategy_validate` directly without first printing `"SUBMISSION 1"` text, even though it requested no further data and kept the exact same JSON for `FINAL`. No backtests were run and no performance was seen. We stopped `criteria-1` transparently (details in `corrections/criteria-1-stop.md`) and published `criteria-2` clarifying that omitting the pre-tool text before the first `strategy_validate` call is not a violation when no post-validation data calls, extra retries, or JSON changes occur, with a fresh label list hash.
 
+Under `criteria-2`, all 20 runs finished on December 2, 2026 (UTC), but the 72-hour lock window (N7) elapsed before `rules-1` was published. No backtests were run and no performance was seen. Under N7, we stopped `criteria-2` without setting a split (`corrections/criteria-2-stop.md`) and prepared `criteria-3` for `2026-12-08 UTC` with a refreshed 30-day data window and a fresh label list hash.
+
 ## 7. Publishing and proof of time
 We publish three releases: `criteria-1` before the first run, `rules-1` at the lock, and `results-1` after the new period. We don't change a release after publishing it. If something is wrong, we publish a separate correction. **Once the new period starts, we don't change the rules or criteria.**
 
